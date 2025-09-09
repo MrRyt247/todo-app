@@ -23,7 +23,8 @@
       <label for="category">Category *</label>
       <select id="category" formControlName="category" class="form-control" [class.error]="isFieldInvalid('category')">
         <option *ngFor="let cat of categories" [value]="cat">
-          {{ cat | titlecase }}
+          <!-- {{ cat | titlecase }} -->
+          {{ cat }}
         </option>
       </select>
 
@@ -36,7 +37,8 @@
       <label for="priority">Priority *</label>
       <select id="priority" formControlName="priority" class="form-control" [class.error]="isFieldInvalid('priority')">
         <option *ngFor="let pri of priorities" [value]="pri">
-          {{ pri | titlecase }}
+          <!-- {{ pri | titlecase }} -->
+          {{ pri }}
         </option>
       </select>
 

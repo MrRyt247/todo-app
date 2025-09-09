@@ -6,12 +6,14 @@ import {
   OnInit,
   Output,
 } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { Todo, TodoCategory, TodoPriority } from '../../models/todo.model';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-todo-form',
+  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './todo-form.component.html',
   styleUrl: './todo-form.component.css',
 })
