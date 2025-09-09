@@ -2,10 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { Todo } from '../../models/todo.model';
 import { TodoService } from '../../services/todo.service';
 import { CommonModule } from '@angular/common';
+import { TodoFilterComponent } from '../todo-filter/todo-filter.component';
+import { TodoFormComponent } from '../todo-form/todo-form.component';
+import { TodoStatsComponent } from '../todo-stats/todo-stats.component';
+import { TodoListComponent } from '../todo-list/todo-list.component';
 
 @Component({
   selector: 'app-todo-page',
-  imports: [CommonModule],
+  imports: [CommonModule, TodoFilterComponent, TodoStatsComponent, TodoListComponent, TodoFormComponent],
   templateUrl: './todo-page.component.html',
   styleUrl: './todo-page.component.css',
 })

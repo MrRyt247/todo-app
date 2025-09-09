@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { TodoFormComponent } from './components/todo-form/todo-form.component';
+import { TodoPageComponent } from './components/todo-page/todo-page.component';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [TodoFormComponent],
+  imports: [TodoPageComponent, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

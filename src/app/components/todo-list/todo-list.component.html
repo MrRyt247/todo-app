@@ -33,13 +33,13 @@
         <div class="todo-meta">
           <span class="todo-category">{{ todo.category }}</span>
           <span *ngIf="todo.dueDate" class="todo-due-date">
-            Due: {{ todo.dueDate | date:'shortDate' }}
+            Due: {{ todo.dueDate }}
             <span *ngIf="isOverdue(todo.dueDate)" class="overdue-warning">
               (Overdue)
             </span>
           </span>
           <span class="todo-created">
-            Created: {{ todo.createdAt | date:'short' }}
+            Created: {{ todo.createdAt }}
           </span>
         </div>
       </div>
