@@ -1,0 +1,47 @@
+<div class="todo-app">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <h1>{{ pageTitle }}</h1>
+      <button *ngIf="currentView === 'list'" class="btn btn-primary" (click)="showAddForm()">
+        + Add Todo
+      </button>
+    </div>
+  </header>
+
+  <!-- Error Banner -->
+  <div *ngIf="error" class="error-banner">
+    <div class="error-content">
+      <span>{{ error }}</span>
+      <button class="btn btn-sm btn-clear" (click)="error = null">×</button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Loading your todos...</p>
+  </div>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- List View -->
+    <div *ngIf="currentView === 'list'" class="list-view">
+      <!-- Filter Component -->
+      <app-todo-filter></app-todo-filter>
+
+      <!-- Statistics Component -->
+      <app-todo-stats></app-todo-stats>
+
+      <!-- Todo List Component -->
+      <app-todo-list (editTodo)="showEditForm($event)">
+      </app-todo-list>
+    </div>
+
+    <!-- Form View -->
+    <div *ngIf="currentView === 'form'" class="form-view">
+      <app-todo-form [todo]="editingTodo" (save)="onSaveTodo($event)" (cancel)="onCancelForm()">
+      </app-todo-form>
+    </div>
+  </main>
+</div>
