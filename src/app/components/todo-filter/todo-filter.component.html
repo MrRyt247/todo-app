@@ -1,0 +1,50 @@
+<div class="filter-container">
+  <div class="filter-header">
+    <h3>Filter Todos</h3>
+    <span *ngIf="getActiveFilterCount() > 0" class="active-filters">
+      {{ getActiveFilterCount() }} active filter{{ getActiveFilterCount() > 1 ? 's' : '' }}
+    </span>
+    <button *ngIf="getActiveFilterCount() > 0" class="btn btn-clear" (click)="clearFilter()">
+      Clear All
+    </button>
+  </div>
+
+  <form [formGroup]="filterForm" class="filter-form">
+    <div class="filter-row">
+      <div class="filter-group">
+        <label for="category">Category</label>
+        <select id="category" formControlName="category" class="filter-control">
+          <option value="">All Categories</option>
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category | titlecase }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="priority">Priority</label>
+        <select id="priority" formControlName="priority" class="filter-control">
+          <option value="">All Priorities</option>
+          <option *ngFor="let priority of priorities" [value]="priority">
+            {{ priority | titlecase }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="completed">Status</label>
+        <select id="completed" formControlName="completed" class="filter-control">
+          <option value="">All Statuses</option>
+          <option value="true">Completed</option>
+          <option value="false">Pending</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-group search-group">
+      <label for="searchText">Search</label>
+      <input id="searchText" type="text" formControlName="searchText" class="filter-control search-input"
+        placeholder="Search todos..." (input)="onSearchInput($event)">
+    </div>
+  </form>
+</div>
