@@ -1,0 +1,92 @@
+<div class="stats-container">
+  <h3>Todo Statistics</h3>
+
+  <div *ngIf="stats$ | async as stats" class="stats-content">
+
+    <div *ngIf="!hasStats(stats)" class="stats-empty">
+      <p>Add some todos to see statistics!</p>
+    </div>
+
+    <div *ngIf="hasStats(stats)" class="stats-dashboard">
+
+      <div class="stat-card primary">
+        <div class="stat-header">
+          <h4>Completion Rate</h4>
+        </div>
+        <div class="stat-value">
+          <span class="large-number">{{ completionPercentage }}%</span>
+        </div>
+        <div class="stat-progress">
+          <div class="progress-bar" [style.background-color]="getCompletionColor()"
+            [style.width.%]="completionPercentage">
+          </div>
+        </div>
+        <div class="stat-footer">
+          {{ stats.completed }} of {{ stats.total }} completed
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <h4>By Category</h4>
+        </div>
+        <div class="stat-bars">
+          <div *ngFor="let cat of categoryPercentages" class="stat-bar-item">
+            <div class="bar-label">
+              <span class="category-dot" [style.background-color]="getCategoryColor(cat.category)"></span>
+              {{ cat.category | titlecase }}
+            </div>
+            <div class="bar-value">{{ cat.percentage }}%</div>
+            <div class="bar-container">
+              <div class="bar-fill" [style.background-color]="getCategoryColor(cat.category)"
+                [style.width.%]="cat.percentage">
+              </div>
+            </div>
+            <div class="bar-count">{{ cat.count }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <h4>By Priority</h4>
+        </div>
+        <div class="stat-bars">
+          <div *ngFor="let pri of priorityPercentages" class="stat-bar-item">
+            <div class="bar-label">
+              <span class="priority-dot" [style.background-color]="getPriorityColor(pri.priority)"></span>
+              {{ pri.priority | titlecase }}
+            </div>
+            <div class="bar-value">{{ pri.percentage }}%</div>
+            <div class="bar-container">
+              <div class="bar-fill" [style.background-color]="getPriorityColor(pri.priority)"
+                [style.width.%]="pri.percentage">
+              </div>
+            </div>
+            <div class="bar-count">{{ pri.count }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <h4>Quick Overview</h4>
+        </div>
+        <div class="quick-stats">
+          <div class="quick-stat">
+            <span class="stat-number">{{ stats.total }}</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="quick-stat">
+            <span class="stat-number completed">{{ stats.completed }}</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <div class="quick-stat">
+            <span class="stat-number pending">{{ stats.pending }}</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

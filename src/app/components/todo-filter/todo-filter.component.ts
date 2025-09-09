@@ -1,12 +1,13 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, Subject, Subscription } from 'rxjs';
 import { TodoCategory, TodoFilter, TodoPriority } from '../../models/todo.model';
 import { TodoService } from '../../services/todo.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-todo-filter',
-  imports: [],
+  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './todo-filter.component.html',
   styleUrl: './todo-filter.component.css',
 })
