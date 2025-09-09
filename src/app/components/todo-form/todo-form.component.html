@@ -1,0 +1,63 @@
+<div class="todo-form-container">
+  <h2>{{ todo ? 'Edit Todo' : 'Add New Todo' }}</h2>
+
+  <form [formGroup]="todoForm" (ngSubmit)="onSubmit()" class="todo-form">
+
+    <div class="form-group">
+      <label for="title">Title *</label>
+      <input id="title" type="text" formControlName="title" class="form-control" [class.error]="isFieldInvalid('title')"
+        placeholder="What needs to be done?">
+
+      <div *ngIf="isFieldInvalid('title')" class="error-message">
+        {{ getFieldError('title') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description" class="form-control" rows="3"
+        placeholder="Add details..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category *</label>
+      <select id="category" formControlName="category" class="form-control" [class.error]="isFieldInvalid('category')">
+        <option *ngFor="let cat of categories" [value]="cat">
+          {{ cat | titlecase }}
+        </option>
+      </select>
+
+      <div *ngIf="isFieldInvalid('category')" class="error-message">
+        {{ getFieldError('category') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="priority">Priority *</label>
+      <select id="priority" formControlName="priority" class="form-control" [class.error]="isFieldInvalid('priority')">
+        <option *ngFor="let pri of priorities" [value]="pri">
+          {{ pri | titlecase }}
+        </option>
+      </select>
+
+      <div *ngIf="isFieldInvalid('priority')" class="error-message">
+        {{ getFieldError('priority') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dueDate">Due Date</label>
+      <input id="dueDate" type="date" formControlName="dueDate" class="form-control">
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="onCancel()" class="btn btn-secondary">
+        Cancel
+      </button>
+
+      <button type="submit" class="btn btn-primary" [disabled]="todoForm.invalid">
+        {{ todo ? 'Update' : 'Add Todo' }}
+      </button>
+    </div>
+  </form>
+</div>

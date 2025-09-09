@@ -20,7 +20,7 @@ export enum TodoCategory {
 
 export enum TodoPriority {
   LOW = 'low',
-  MEDUIM = 'medium',
+  MEDIUM = 'medium',
   HIGH = 'high',
   URGENT = 'urgent',
 }
