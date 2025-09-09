@@ -1,0 +1,64 @@
+<div class="todo-list-container">
+  <h2>Your Todos</h2>
+
+  <div class="todo-stats" *ngIf="todos$ | async as todos">
+    <span class="total-count">{{ todos.length }} items</span>
+    <span class="completed-count">
+      {{ todos.filter(t => t.completed).length }} completed
+    </span>
+  </div>
+
+  <div class="todo-items">
+    <div *ngFor="let todo of todos$ | async; trackBy: trackByTodoId" class="todo-item"
+      [class.completed]="todo.completed" [class.overdue]="isOverdue(todo.dueDate)">
+
+      <!-- Todo Content -->
+      <div class="todo-content">
+        <div class="todo-header">
+          <input type="checkbox" [checked]="todo.completed" (change)="toggleTodo(todo.id)" class="todo-checkbox">
+
+          <h3 class="todo-title" [class.completed]="todo.completed">
+            {{ todo.title }}
+          </h3>
+
+          <span class="priority-badge" [class]="getPriorityClass(todo.priority)">
+            {{ todo.priority }}
+          </span>
+        </div>
+
+        <div *ngIf="todo.description" class="todo-description">
+          {{ todo.description }}
+        </div>
+
+        <div class="todo-meta">
+          <span class="todo-category">{{ todo.category }}</span>
+          <span *ngIf="todo.dueDate" class="todo-due-date">
+            Due: {{ todo.dueDate | date:'shortDate' }}
+            <span *ngIf="isOverdue(todo.dueDate)" class="overdue-warning">
+              (Overdue)
+            </span>
+          </span>
+          <span class="todo-created">
+            Created: {{ todo.createdAt | date:'short' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Todo Actions -->
+      <div class="todo-actions">
+        <button class="btn btn-small btn-edit" title="Edit todo">
+          ✏️
+        </button>
+
+        <button class="btn btn-small btn-delete" (click)="deleteTodo(todo.id)" title="Delete todo">
+          🗑️
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="(todos$ | async)?.length === 0" class="empty-state">
+      <p>No todos found. Add your first todo to get started!</p>
+    </div>
+  </div>
+</div>
